@@ -24,5 +24,6 @@ urlpatterns = [
     path('',views.index1,name='index'),
     path('hello/',views.hello,name='index'),
     path('reverse',views.reverse,name='reverse'),
-    path('analyze',views.analyze,name='analyzer')
+    path('analyze',views.analyze,name='analyzer'),
+    # path('toupper',views.toupper,name='upper')
     ]

@@ -24,6 +24,8 @@ def reverse(request):
 
 def analyze(request):
     removetext = request.GET.get("removepunc", "off")
+    toupper=request.GET.get("touppercase","off")
+    newline=request.GET.get("newline","off")
     djtext = request.GET.get("text", "default")
     if removetext == "on":
         punctutations = """!()-{}[];:"'/,?|@#$%^&*"""
@@ -33,6 +35,28 @@ def analyze(request):
                 analyzed = analyzed + char
 
         params = {"purpose": "Analyzed text", "analyzed_text": analyzed}
-        return render(request, "analyze.html", params)
+        return render(request, "analyze.html", params)    
+    elif toupper== "on":
+        analyzed = djtext.upper()
+        params = {"purpose": "Made it Uppercase", "analyzed_text": analyzed}
+        return render(request, "analyze.html", params)   
+    elif newline=="on":
+        analyzed=""
+        for ch in djtext:
+            if(ch!='\n'):
+                analyzed=analyzed+ch
+        params={"purpose":"Your Text is","analyzed_text":analyzed}
+        return render(request,"analyze.html",params) 
     else:
         return HttpResponse("Error: Please select the checkbox to remove punctuations.")
+
+# def toupper(request):
+#     toupper_flag = request.GET.get("touppercase", "off")
+#     djtext = request.GET.get("text", "default")
+
+#     if toupper_flag == "on":
+#         analyzed = djtext.upper()
+#         params = {"purpose": "Made it Uppercase", "analyzed_text": analyzed}
+#         return render(request, "analyze.html", params)
+#     else:
+#         return HttpResponse("Error: Please select the UPPER checkbox.")
